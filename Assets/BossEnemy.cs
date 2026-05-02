@@ -8,6 +8,7 @@ public class BossEnemy : MonoBehaviour
     public int attackDamage = 1;
     public float attackRange = 3f;
     public float attackCooldown = 2f;
+    public float circleRadius = 5f;
 
     [Header("Flight")]
     public float flyHeight = 10f;
@@ -65,7 +66,9 @@ public class BossEnemy : MonoBehaviour
     void CircleBehavior()
     {
         float angle = Time.time * 0.5f;
-        float radius = 12f;
+        // float radius = 12f;
+        float radius = circleRadius;
+
         targetPosition = arenaCenter + new Vector3(
             Mathf.Sin(angle) * radius,
             flyHeight + Mathf.Sin(Time.time) * hoverVariance,

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
@@ -25,6 +26,12 @@ public class PlayerController : MonoBehaviour
     private float attackTimer = 0f;
     private int currentHealth;
 
+    [Header("Gun")]
+    public GameObject muzzleFlash;        // small bright sphere at gun tip
+    public float fireRate = 0.15f;
+    private float nextFireTime = 0f;
+    private bool isFiring = false;
+
     void Start()
     {
         cc = GetComponent<CharacterController>();
@@ -36,9 +43,52 @@ public class PlayerController : MonoBehaviour
     {
         Look();
         Move();
-        attackTimer -= Time.deltaTime;
-        if (Input.GetMouseButtonDown(0) && attackTimer <= 0f)
-            Attack();
+
+
+        // Hold mouse to fire (like Valorant auto)
+        if (Input.GetMouseButton(0) && Time.time >= nextFireTime)
+        {
+            Shoot();
+            nextFireTime = Time.time + fireRate;
+        }
+    }
+
+
+
+    void Shoot()
+    {
+        // Muzzle flash
+        if (muzzleFlash != null)
+            StartCoroutine(ShowMuzzleFlash());
+
+        // Raycast from center of screen
+        Ray ray = Camera.main.ScreenPointToRay(
+            new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
+
+        if (Physics.Raycast(ray, out RaycastHit hit, attackRange, attackLayer))
+        {
+            // Spawn bullet impact effect at hit point
+            SpawnImpact(hit.point, hit.normal);
+
+            hit.collider.GetComponent<Crystal>()?.Destroy();
+            hit.collider.GetComponent<BossEnemy>()?.TakeDamage(attackDamage);
+        }
+    }
+
+    IEnumerator ShowMuzzleFlash()
+    {
+        muzzleFlash.SetActive(true);
+        yield return new WaitForSeconds(0.05f);
+        muzzleFlash.SetActive(false);
+    }
+
+    void SpawnImpact(Vector3 point, Vector3 normal)
+    {
+        // Simple white flash sphere at hit point
+        GameObject impact = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        impact.transform.position = point;
+        impact.transform.localScale = Vector3.one * 0.1f;
+        Destroy(impact, 0.1f);
     }
 
     void Look()
