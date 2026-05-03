@@ -16,12 +16,11 @@ TagManager:
   - Wood (Static)
   - Dirt (Static)
   - Wood
-  - Enemy
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Attackable
+  - Atackable
   - Water
   - UI
   - 

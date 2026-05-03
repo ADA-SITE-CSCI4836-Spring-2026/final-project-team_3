@@ -4,7 +4,7 @@
 PlayerSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 26
-  productGUID: 75b711ef1da50054980426beea78a59f
+  productGUID: 4c063fac98e17f2499e8fa46a2765b6d
   AndroidProfiler: 0
   AndroidFilterTouchesWhenObscured: 0
   AndroidEnableSustainedPerformanceMode: 0
@@ -161,7 +161,7 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
-    Standalone: com.DefaultCompany.Game-Jam-Project
+    Standalone: com.InfimaGames.LowPolyShooterPack
   buildNumber:
     Standalone: 0
     VisionOS: 0
@@ -736,7 +736,7 @@ PlayerSettings:
   cloudProjectId: 63c933e2-5c14-4270-8d21-11b8e9adc74c
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Game Jam Project
+  projectName: 
   organizationId: cavadtagiyev768
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0

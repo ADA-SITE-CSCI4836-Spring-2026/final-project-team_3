@@ -51,8 +51,19 @@ public class BossEnemy : MonoBehaviour
         agent.speed = currentSpeed;
         agent.SetDestination(player.position);
         agent.stoppingDistance = attackRange;
-    }
 
+        // Fix facing direction
+        Vector3 direction = player.position - transform.position;
+        direction.y = 0;
+        if (direction != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            targetRotation *= Quaternion.Euler(0, 185, 0); // ← add this line
+            transform.rotation = Quaternion.Slerp(transform.rotation,
+                targetRotation, Time.deltaTime * 5f);
+
+        }
+    }
     public void TakeDamage(int amount)
     {
         currentHealth -= amount;
