@@ -55,13 +55,15 @@ public class GameManager : MonoBehaviour
 
     public void OnPlayerDied()
     {
-        currentLoop++;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        timerRunning = false;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(3); // LossScene
     }
 
     public void OnBossDefeated()
     {
         timerRunning = false;
-        SceneManager.LoadScene("WinScene");
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(2); // WinScene
     }
 }
