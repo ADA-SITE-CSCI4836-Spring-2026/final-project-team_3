@@ -29,6 +29,9 @@ public class PlayerController : MonoBehaviour
     private float nextFireTime = 0f;
     private int currentHealth;
 
+    private float smoothMouseX;
+    private float smoothMouseY;
+    public float smoothTime = 0.05f;
     void Start()
     {
         cc = GetComponent<CharacterController>();
@@ -51,14 +54,17 @@ public class PlayerController : MonoBehaviour
 
     void Look()
     {
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * 100f * Time.deltaTime;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * 100f * Time.deltaTime;
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
 
-        xRotation -= mouseY;
+        smoothMouseX = Mathf.Lerp(smoothMouseX, mouseX, 1f / smoothTime * Time.deltaTime);
+        smoothMouseY = Mathf.Lerp(smoothMouseY, mouseY, 1f / smoothTime * Time.deltaTime);
+
+        xRotation -= smoothMouseY;
         xRotation = Mathf.Clamp(xRotation, -80f, 80f);
 
         cameraTransform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-        transform.Rotate(Vector3.up * mouseX);
+        transform.Rotate(Vector3.up * smoothMouseX);
     }
 
     void Move()
